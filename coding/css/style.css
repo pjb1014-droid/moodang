@@ -24,6 +24,10 @@
   align-items: center;
 }
 
+.gnb {
+  display: none;
+}
+
 .btn-menu {
   width: 4.7rem;
   height: 4.7rem;
@@ -39,7 +43,6 @@
 .visual-title {
   /* posa+t50p+l50p+trft */
   position: absolute;
-  width: 90.3382%;
 
   top: 50%;
   left: 50%;
@@ -48,6 +51,7 @@
   text-align: center;
   color: #fff;
   width: 37.4rem;
+  width: 90.3382%;
 
   display: flex;
   flex-direction: column; /* fxdc */
@@ -59,11 +63,20 @@
   /* fw900+fz3.6r */
   font-weight: 900;
   font-size: 3.6rem;
+  /* clamp(최소값,추천값,최대값) */
+  font-size: clamp(3.6rem, 7vw, 6rem);
 }
+
 .visual-title p {
   font-size: 1.8rem;
+  font-size: clamp(1.8rem, 5.5vw, 3rem);
   width: 24rem;
+  width: 64.1711%;
+  /* max(A,B) 둘 중 큰 값 선택 */
+  /* width: max(40%, 24rem); */
+  /* width: clamp(24rem, 50vw, 64.1711%); */
 }
+
 .visual-title .cta {
   display: block;
   background: var(--main-color);
@@ -102,7 +115,7 @@
 .team-slider-wrap {
   margin-top: 3rem;
   position: relative; /* 절대배치되는 swiper-pagination의 기준 */
-  padding-bottom: 3rem;
+  padding-bottom: 5rem;
 }
 
 .team-slider-wrap .swiper-slide {
@@ -131,9 +144,26 @@
   font-size: 2.2rem;
   line-height: 1;
   color: #444;
+
+  /* 한 줄 말줄임 표시 */
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* border: 1px solid red; */
 }
+
 .team-slider-wrap .swiper-slide dl dd {
   margin-top: 2.3rem;
+
+  /* 여러 줄 말줄임표시 */
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* 줄 수 */
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .swiper-pagination {
@@ -162,10 +192,6 @@
   border: var(--line);
   background: #fff;
   padding: 5rem 4.3rem;
-}
-
-.story-con > div {
-  /* border: 1px solid red; */
 }
 
 .story-con > div h4 {
@@ -315,9 +341,9 @@
     width: 95.9961%;
   }
 
-  .team-slider-wrap .swiper-slide {
+  /* .team-slider-wrap .swiper-slide {
     min-height: 42rem;
-  }
+  } */
 
   .story-best {
     flex-direction: row;
@@ -332,7 +358,7 @@
   }
 
   .map {
-    aspect-ratio: 1px / 0.61em;
+    aspect-ratio: 1/0.61;
   }
 
   .contact-con {
@@ -361,5 +387,45 @@
 
   .footer p {
     margin-right: auto;
+  }
+}
+
+@media (min-width: 1170px) {
+  .inner {
+    width: 117rem;
+  }
+
+  .gnb {
+    display: flex;
+  }
+
+  .gnb > li > a {
+    display: block;
+    padding: 1rem 2.5rem;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .btn-menu {
+    display: none;
+  }
+
+  .story-list li {
+    flex: 1 1 30%;
+  }
+
+  .contact {
+    flex-direction: row-reverse;
+    gap: 3rem;
+    margin-top: 4.5rem;
+  }
+
+  .contact-con {
+    width: 47rem;
+    padding: 2rem 6rem;
+  }
+
+  .contact-form {
+    width: 67rem;
   }
 }
